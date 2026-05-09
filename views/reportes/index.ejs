@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Reportes</h1>
+    <p>Indicadores simples del taller.</p>
+  </div>
+</div>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span>Total ganado hoy</span>
+    <strong><%= formatMoney(reportes.ganadoDia) %></strong>
+  </article>
+  <article class="stat-card">
+    <span>Total ganado este mes</span>
+    <strong><%= formatMoney(reportes.ganadoMes) %></strong>
+  </article>
+  <article class="stat-card">
+    <span>Servicios pendientes</span>
+    <strong><%= reportes.serviciosPendientes %></strong>
+  </article>
+  <article class="stat-card">
+    <span>Servicios terminados</span>
+    <strong><%= reportes.serviciosTerminados %></strong>
+  </article>
+  <article class="stat-card">
+    <span>Clientes registrados</span>
+    <strong><%= reportes.clientes %></strong>
+  </article>
+  <article class="stat-card">
+    <span>Vehiculos registrados</span>
+    <strong><%= reportes.vehiculos %></strong>
+  </article>
+</section>
+
+<%- include('../partials/footer') %>

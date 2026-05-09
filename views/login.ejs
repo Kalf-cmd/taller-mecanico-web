@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<section class="login-card">
+  <h1>Taller Mecanico</h1>
+  <p>Ingresa con el usuario administrador.</p>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+
+  <form action="/login" method="POST" class="form">
+    <label>
+      Correo
+      <input type="email" name="correo" value="admin@taller.com" required>
+    </label>
+    <label>
+      Contrasena
+      <input type="password" name="password" required>
+    </label>
+    <button class="button primary" type="submit">Iniciar sesion</button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

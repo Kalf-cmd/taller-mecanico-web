@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <p>Datos del vehiculo y su propietario.</p>
+  </div>
+  <a class="button" href="/vehiculos">Volver</a>
+</div>
+
+<form class="form panel" action="<%= action %>" method="POST">
+  <label>
+    Cliente
+    <select name="cliente_id" required>
+      <option value="">Seleccionar cliente</option>
+      <% clientes.forEach((cliente) => { %>
+        <option value="<%= cliente.id %>" <%= Number(vehiculo.cliente_id) === Number(cliente.id) ? 'selected' : '' %>>
+          <%= cliente.nombre %> - DNI <%= cliente.dni %>
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Placa
+    <input type="text" name="placa" value="<%= vehiculo.placa || '' %>" required>
+  </label>
+  <label>
+    Marca
+    <input type="text" name="marca" value="<%= vehiculo.marca || '' %>" required>
+  </label>
+  <label>
+    Modelo
+    <input type="text" name="modelo" value="<%= vehiculo.modelo || '' %>" required>
+  </label>
+  <label>
+    Anio
+    <input type="number" name="anio" value="<%= vehiculo.anio || '' %>">
+  </label>
+  <label>
+    Color
+    <input type="text" name="color" value="<%= vehiculo.color || '' %>">
+  </label>
+  <button class="button primary" type="submit">Guardar</button>
+</form>
+
+<%- include('../partials/footer') %>

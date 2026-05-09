@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Historial de <%= vehiculo.placa %></h1>
+    <p><%= vehiculo.marca %> <%= vehiculo.modelo %> - <%= vehiculo.cliente_nombre %></p>
+  </div>
+  <a class="button" href="/vehiculos">Volver</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Problema</th>
+        <th>Trabajo</th>
+        <th>Total</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% servicios.forEach((servicio) => { %>
+        <tr>
+          <td><%= formatDate(servicio.fecha_ingreso) %></td>
+          <td><%= servicio.problema_reportado %></td>
+          <td><%= servicio.trabajo_realizado || '-' %></td>
+          <td><%= formatMoney(servicio.total) %></td>
+          <td><span class="badge"><%= servicio.estado %></span></td>
+        </tr>
+      <% }) %>
+      <% if (servicios.length === 0) { %>
+        <tr><td colspan="5">Este vehiculo aun no tiene servicios.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

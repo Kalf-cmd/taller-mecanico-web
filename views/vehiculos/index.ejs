@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Vehiculos</h1>
+    <p>Autos registrados y sus duenos.</p>
+  </div>
+  <a class="button primary" href="/vehiculos/nuevo">Nuevo vehiculo</a>
+</div>
+
+<form class="search-bar" action="/vehiculos" method="GET">
+  <input type="search" name="buscar" value="<%= buscar %>" placeholder="Buscar por placa">
+  <button class="button" type="submit">Buscar</button>
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Placa</th>
+        <th>Marca</th>
+        <th>Modelo</th>
+        <th>Anio</th>
+        <th>Color</th>
+        <th>Dueno</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% vehiculos.forEach((vehiculo) => { %>
+        <tr>
+          <td><strong><%= vehiculo.placa %></strong></td>
+          <td><%= vehiculo.marca %></td>
+          <td><%= vehiculo.modelo %></td>
+          <td><%= vehiculo.anio || '-' %></td>
+          <td><%= vehiculo.color || '-' %></td>
+          <td><%= vehiculo.cliente_nombre %></td>
+          <td class="actions">
+            <a class="button small" href="/vehiculos/<%= vehiculo.id %>/historial">Historial</a>
+            <a class="button small" href="/vehiculos/<%= vehiculo.id %>/editar">Editar</a>
+            <form action="/vehiculos/<%= vehiculo.id %>?_method=DELETE" method="POST" data-confirm="Eliminar vehiculo?">
+              <button class="button danger small" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (vehiculos.length === 0) { %>
+        <tr><td colspan="7">No hay vehiculos registrados.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

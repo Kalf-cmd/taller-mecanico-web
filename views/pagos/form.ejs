@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <p>El saldo y estado se calculan automaticamente.</p>
+  </div>
+  <a class="button" href="/pagos">Volver</a>
+</div>
+
+<form class="form panel" action="<%= action %>" method="POST">
+  <label>
+    Servicio
+    <select name="servicio_id" required>
+      <option value="">Seleccionar servicio</option>
+      <% servicios.forEach((servicio) => { %>
+        <option value="<%= servicio.id %>" data-total="<%= servicio.total %>" <%= Number(pago.servicio_id) === Number(servicio.id) ? 'selected' : '' %>>
+          #<%= servicio.id %> - <%= servicio.placa %> - <%= servicio.cliente_nombre %> - <%= formatMoney(servicio.total) %>
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Monto total
+    <input type="number" step="0.01" min="0" name="monto_total" value="<%= pago.monto_total || '' %>" required>
+  </label>
+  <label>
+    Monto pagado
+    <input type="number" step="0.01" min="0" name="monto_pagado" value="<%= pago.monto_pagado || 0 %>" required>
+  </label>
+  <label>
+    Fecha de pago
+    <input type="date" name="fecha_pago" value="<%= formatDate(pago.fecha_pago) %>">
+  </label>
+  <button class="button primary" type="submit">Guardar</button>
+</form>
+
+<%- include('../partials/footer') %>

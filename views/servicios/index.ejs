@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Servicios</h1>
+    <p>Reparaciones y trabajos mecanicos.</p>
+  </div>
+  <a class="button primary" href="/servicios/nuevo">Nuevo servicio</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Vehiculo</th>
+        <th>Cliente</th>
+        <th>Problema</th>
+        <th>Total</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% servicios.forEach((servicio) => { %>
+        <tr>
+          <td><%= formatDate(servicio.fecha_ingreso) %></td>
+          <td><%= servicio.placa %> - <%= servicio.marca %> <%= servicio.modelo %></td>
+          <td><%= servicio.cliente_nombre %></td>
+          <td><%= servicio.problema_reportado %></td>
+          <td><%= formatMoney(servicio.total) %></td>
+          <td>
+            <form action="/servicios/<%= servicio.id %>/estado?_method=PATCH" method="POST">
+              <select name="estado" onchange="this.form.submit()">
+                <% estados.forEach((estado) => { %>
+                  <option value="<%= estado %>" <%= servicio.estado === estado ? 'selected' : '' %>><%= estado %></option>
+                <% }) %>
+              </select>
+            </form>
+          </td>
+          <td class="actions">
+            <a class="button small" href="/servicios/<%= servicio.id %>/editar">Editar</a>
+            <form action="/servicios/<%= servicio.id %>?_method=DELETE" method="POST" data-confirm="Eliminar servicio?">
+              <button class="button danger small" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+      <% if (servicios.length === 0) { %>
+        <tr><td colspan="7">No hay servicios registrados.</td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>

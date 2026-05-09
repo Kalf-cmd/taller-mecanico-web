@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <p>Datos personales del cliente.</p>
+  </div>
+  <a class="button" href="/clientes">Volver</a>
+</div>
+
+<form class="form panel" action="<%= action %>" method="POST">
+  <label>
+    Nombre
+    <input type="text" name="nombre" value="<%= cliente.nombre || '' %>" required>
+  </label>
+  <label>
+    DNI
+    <input type="text" name="dni" value="<%= cliente.dni || '' %>" required>
+  </label>
+  <label>
+    Celular
+    <input type="text" name="celular" value="<%= cliente.celular || '' %>">
+  </label>
+  <label>
+    Direccion
+    <textarea name="direccion" rows="3"><%= cliente.direccion || '' %></textarea>
+  </label>
+  <button class="button primary" type="submit">Guardar</button>
+</form>
+
+<%- include('../partials/footer') %>

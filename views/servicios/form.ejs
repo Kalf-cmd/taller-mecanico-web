@@ -1,0 +1,60 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1><%= title %></h1>
+    <p>Detalle del trabajo mecanico.</p>
+  </div>
+  <a class="button" href="/servicios">Volver</a>
+</div>
+
+<form class="form panel wide" action="<%= action %>" method="POST">
+  <label>
+    Vehiculo
+    <select name="vehiculo_id" required>
+      <option value="">Seleccionar vehiculo</option>
+      <% vehiculos.forEach((vehiculo) => { %>
+        <option value="<%= vehiculo.id %>" <%= Number(servicio.vehiculo_id) === Number(vehiculo.id) ? 'selected' : '' %>>
+          <%= vehiculo.placa %> - <%= vehiculo.marca %> <%= vehiculo.modelo %> (<%= vehiculo.cliente_nombre %>)
+        </option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Fecha de ingreso
+    <input type="date" name="fecha_ingreso" value="<%= formatDate(servicio.fecha_ingreso) %>">
+  </label>
+  <label>
+    Estado
+    <select name="estado" required>
+      <% estados.forEach((estado) => { %>
+        <option value="<%= estado %>" <%= servicio.estado === estado ? 'selected' : '' %>><%= estado %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Problema reportado
+    <textarea name="problema_reportado" rows="3" required><%= servicio.problema_reportado || '' %></textarea>
+  </label>
+  <label>
+    Diagnostico
+    <textarea name="diagnostico" rows="3"><%= servicio.diagnostico || '' %></textarea>
+  </label>
+  <label>
+    Trabajo realizado
+    <textarea name="trabajo_realizado" rows="3"><%= servicio.trabajo_realizado || '' %></textarea>
+  </label>
+  <div class="form-row">
+    <label>
+      Mano de obra
+      <input type="number" step="0.01" min="0" name="costo_mano_obra" value="<%= servicio.costo_mano_obra || 0 %>">
+    </label>
+    <label>
+      Repuestos
+      <input type="number" step="0.01" min="0" name="costo_repuestos" value="<%= servicio.costo_repuestos || 0 %>">
+    </label>
+  </div>
+  <button class="button primary" type="submit">Guardar</button>
+</form>
+
+<%- include('../partials/footer') %>
